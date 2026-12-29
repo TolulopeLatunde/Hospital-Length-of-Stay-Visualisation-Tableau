@@ -1,22 +1,30 @@
-# Hospital-Length-of-Stay-Visualisation-Tableau
+# Hospital length-of-stay | Model performance analytics
 
-**Overview**
-This repository contains Tableau visualisations that analyze and display the analysis of the predicted length of stay for patients admitted to a hospital (100,000 data points). The visualisations aim to provide insights into the accuracy of predictions and the factors influencing patient stays.
+## Decision context
+Healthcare planning teams need to understand not only predicted admission duration but also the uncertainty and systematic errors in predictions. This portfolio dashboard explores model performance; it is not a clinical decision tool.
 
-**Data Source**
-https://microsoft.github.io/r-server-hospital-length-of-stay/input_data.html
+## Existing dashboard
+![Original Tableau dashboard](Hospital%20Length%20of%20stay%20Visualisation.png.png)
 
-**Visualisations**
--  Actual vs Predicted Length of Stay: A scatter plot with a perfect prediction line visualising model accuracy.
--  Feature Analysis: Bar charts showing the impact of different patient conditions on length of stay.
--  Residual Analysis: A visualisation of prediction errors, highlighting the distribution of residuals to identify over- and under-predictions.
-Distribution of Prediction Error: This provides insights into how the model's predicted length of stay deviates from the actual values.
+The repository contains a screenshot, not an editable Tableau workbook. The original documentation describes actual-versus-predicted scatter plots, feature analysis and residual distributions. The underlying workbook and reported findings have not been independently validated.
 
-**Key Insights**
-=  Model Accuracy: Compare actual and predicted values to evaluate model performance.
--  Influential Factors: Identify key variables like glucose levels, Sodium, and Pulse that affect the length of stay.
--  Error Analysis: Visualise residuals to understand where the model performs well and where adjustments may be needed.
+## Stakeholder questions
+- How large are typical prediction errors?
+- Are longer stays systematically underestimated?
+- Do errors vary across facilities or patient groups, where reliable group data is available?
+- Is the model better than a simple baseline?
 
-**Technologies Used**
--  Tableau: For creating interactive and user-friendly dashboards.
--  Python: Data preparation and export for Tableau.
+## Reproducible analytical extension
+The companion prediction project exports actual, predicted and residual values. Run its benchmark, then use the CSV with the analytical script in this repository. See [metric definitions](docs/metric-definitions.md).
+
+```sh
+python analyse_predictions.py /path/to/predictions.csv
+python -m unittest discover -s tests
+```
+
+## Interpretation and governance
+Investigate large errors and systematic bias before operational use. Associations are not causal effects. Synthetic benchmark results do not establish clinical performance. Avoid exposing individual patient data. Validate temporal and subgroup performance before any deployment.
+
+## Related work
+- [Prediction benchmark](https://github.com/TolulopeLatunde/Predicting-Hospital-Length-of-Stay-Project)
+- [Data warehouse](https://github.com/TolulopeLatunde/Scalable-Data-Engineering-of-Hospital-Length-of-Stay)
