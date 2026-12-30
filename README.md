@@ -1,12 +1,11 @@
 # Hospital length-of-stay | Model performance analytics
 
-## Decision context
-Healthcare planning teams need to understand not only predicted admission duration but also the uncertainty and systematic errors in predictions. This portfolio dashboard explores model performance; it is not a clinical decision tool.
+I used Tableau to explore where a length-of-stay model overpredicted or underpredicted admission duration. The analysis is a portfolio example for discussing prediction errors in capacity planning.
 
-## Existing dashboard
+## Tableau dashboard
 ![Original Tableau dashboard](Hospital%20Length%20of%20stay%20Visualisation.png.png)
 
-The repository contains a screenshot, not an editable Tableau workbook. The original documentation describes actual-versus-predicted scatter plots, feature analysis and residual distributions. The underlying workbook and reported findings have not been independently validated.
+The screenshot shows the original dashboard. The project documentation describes actual-versus-predicted scatter plots, feature analysis and residual distributions. The editable Tableau workbook is unavailable.
 
 ## Stakeholder questions
 - How large are typical prediction errors?
@@ -14,7 +13,7 @@ The repository contains a screenshot, not an editable Tableau workbook. The orig
 - Do errors vary across facilities or patient groups, where reliable group data is available?
 - Is the model better than a simple baseline?
 
-## Reproducible analytical extension
+## Reproduce the error analysis
 The companion prediction project exports actual, predicted and residual values. Run its benchmark, then use the CSV with the analytical script in this repository. See [metric definitions](docs/metric-definitions.md).
 
 ```sh
