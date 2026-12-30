@@ -1,6 +1,6 @@
 # Hospital length-of-stay | Model performance analytics
 
-I used Tableau to explore where a length-of-stay model overpredicted or underpredicted admission duration. The analysis is a portfolio example for discussing prediction errors in capacity planning.
+This Tableau analysis shows where a length-of-stay model overpredicted or underpredicted admission duration. It illustrates how prediction errors can affect capacity planning.
 
 ## Tableau dashboard
 ![Original Tableau dashboard](Hospital%20Length%20of%20stay%20Visualisation.png.png)
